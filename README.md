@@ -46,25 +46,27 @@ cd second-brain-starter
 ./setup.sh
 ```
 
-It will ask one question: **where to create your workspace folder.** Press **Enter** to accept
-the default (`~/SecondBrain`), or type a different folder. It then builds your vault *inside*
-that workspace and connects everything to Claude Code.
+It asks two quick questions. Press **Enter** to accept a default, or type your own:
+1. **Where should your workspace folder live?** (default `~/SecondBrain`) — the parent folder.
+2. **What should your vault folder be named?** (default `vault`) — name it whatever you like.
+
+It then builds your vault *inside* the workspace and connects everything to Claude Code.
 
 > **How the folders are arranged.** The workspace is your home base. Your vault sits inside it,
 > next to your project folders:
 > ```
-> SecondBrain/         ← your workspace (default: ~/SecondBrain)
-> ├── vault/           ← your second brain — every note saves here
+> my_ai/               ← your workspace (you choose the name)
+> ├── vault/           ← your second brain (you choose this name too) — every note saves here
 > ├── my-first-project/   ← make project folders like this, next to the vault
 > └── another-project/
 > ```
-> You can work inside any project folder. Your notes always save to `vault/`, no matter where
+> You can work inside any project folder. Your notes always save to the vault, no matter where
 > you're working. Make new project folders simply by creating them inside the workspace.
 
 ### Step 4 — Open the vault in Obsidian
 
-Open Obsidian → **Open folder as vault** → choose the **`vault`** folder inside your workspace
-(e.g. `~/SecondBrain/vault`). Open *only* the `vault` folder, not the whole workspace.
+Open Obsidian → **Open folder as vault** → choose the **vault folder** you just named, inside
+your workspace (e.g. `~/my_ai/vault`). Open *only* the vault folder, not the whole workspace.
 
 ### Step 5 — Start your first session
 

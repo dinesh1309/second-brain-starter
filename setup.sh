@@ -35,9 +35,14 @@ WORKSPACE_PATH="${WORKSPACE_PATH:-$DEFAULT_WS}"
 # Create the parent folder if it doesn't exist yet (fine if it already does).
 mkdir -p "$WORKSPACE_PATH"
 
-# The vault is ONE folder inside the workspace, named "vault".
+# The vault is ONE folder inside the workspace. You choose its name.
 # Project folders will be its siblings, also inside the workspace.
-VAULT_PATH="$WORKSPACE_PATH/vault"
+DEFAULT_VAULT_NAME="vault"
+read -r -p "What should your vault folder be named? [$DEFAULT_VAULT_NAME]: " VAULT_NAME
+# Pressed Enter? Use "vault". Strip any slashes so it stays a single folder name.
+VAULT_NAME="${VAULT_NAME:-$DEFAULT_VAULT_NAME}"
+VAULT_NAME="${VAULT_NAME//\//}"
+VAULT_PATH="$WORKSPACE_PATH/$VAULT_NAME"
 
 # ─── Step 2: Create the empty vault inside the workspace (only if safe) ───
 
