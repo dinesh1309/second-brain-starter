@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "VAULT=$(cat ~/.claude/vault-path 2>/dev/null) && [ -n \"$VAULT\" ] && cat \"$VAULT/00-home/top-of-mind.md\" 2>/dev/null && if [ -f \"$VAULT/.capture-missed\" ]; then echo ''; echo '⚠️ CAPTURE MISSED: Last session ended without vault capture. Review what was discussed and capture anything that compounds.'; rm \"$VAULT/.capture-missed\"; fi || true",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "VAULT=$(cat ~/.claude/vault-path 2>/dev/null) && [ -n \"$VAULT\" ] && LAST_WRITE=$(find \"$VAULT\" -maxdepth 3 -name '*.md' -newer \"$VAULT/00-home/top-of-mind.md\" -mmin -10 2>/dev/null | head -1) && [ -z \"$LAST_WRITE\" ] && touch \"$VAULT/.capture-missed\" || true",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  },
+  "autoUpdatesChannel": "latest"
+}

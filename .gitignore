@@ -1,0 +1,4 @@
+.DS_Store
+settings.json.backup
+# The capture-missed flag is runtime state, never commit it
+.capture-missed
