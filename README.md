@@ -46,25 +46,36 @@ cd second-brain-starter
 ./setup.sh
 ```
 
-It will ask one question: **where to create your vault.** Press **Enter** to accept the default
-(`~/SecondBrain`), or type a different folder. It then builds the empty vault and connects
-everything to Claude Code.
+It will ask one question: **where to create your workspace folder.** Press **Enter** to accept
+the default (`~/SecondBrain`), or type a different folder. It then builds your vault *inside*
+that workspace and connects everything to Claude Code.
+
+> **How the folders are arranged.** The workspace is your home base. Your vault sits inside it,
+> next to your project folders:
+> ```
+> SecondBrain/         ← your workspace (default: ~/SecondBrain)
+> ├── vault/           ← your second brain — every note saves here
+> ├── my-first-project/   ← make project folders like this, next to the vault
+> └── another-project/
+> ```
+> You can work inside any project folder. Your notes always save to `vault/`, no matter where
+> you're working. Make new project folders simply by creating them inside the workspace.
 
 ### Step 4 — Open the vault in Obsidian
 
-Open Obsidian → **Open folder as vault** → choose the folder the setup script just created
-(e.g. `~/SecondBrain`). Your vault is now live in Obsidian.
+Open Obsidian → **Open folder as vault** → choose the **`vault`** folder inside your workspace
+(e.g. `~/SecondBrain/vault`). Open *only* the `vault` folder, not the whole workspace.
 
 ### Step 5 — Start your first session
 
-1. In the Terminal, go into your vault folder and start Claude Code:
+1. In the Terminal, go into your workspace (or any project folder inside it) and start Claude Code:
    ```bash
    cd ~/SecondBrain
    claude
    ```
 2. Type `/skills` and press Enter — you should see the second-brain skills listed.
 3. Try it: say *"capture a note: I want to learn watercolor painting this year"* and watch it
-   file the note for you. Then say *"end session"* and it will save anything worth keeping.
+   file the note into your vault. Then say *"end session"* and it will save anything worth keeping.
 
 That's it. You now have a working second brain.
 

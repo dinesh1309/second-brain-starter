@@ -23,26 +23,33 @@ echo "  Second Brain — Setup"
 echo "═══════════════════════════════════"
 echo ""
 
-# ─── Step 1: Pick a home for the vault ───
+# ─── Step 1: Pick the workspace folder (the parent that holds everything) ───
 
-# Default location: a "SecondBrain" folder in the home directory.
-DEFAULT_VAULT="$HOME/SecondBrain"
-read -r -p "Where should your vault live? [$DEFAULT_VAULT]: " VAULT_PATH
+# This is the PARENT folder. It holds your vault AND your project folders,
+# side by side. You work inside any project folder; your notes always save
+# to the vault. Think of it like a "Coding" or "Work" folder.
+DEFAULT_WS="$HOME/SecondBrain"
+read -r -p "Where should your workspace folder live? [$DEFAULT_WS]: " WORKSPACE_PATH
 # If the person just pressed Enter, use the default.
-VAULT_PATH="${VAULT_PATH:-$DEFAULT_VAULT}"
+WORKSPACE_PATH="${WORKSPACE_PATH:-$DEFAULT_WS}"
+# Create the parent folder if it doesn't exist yet (fine if it already does).
+mkdir -p "$WORKSPACE_PATH"
 
-# ─── Step 2: Create the empty vault (only if safe) ───
+# The vault is ONE folder inside the workspace, named "vault".
+# Project folders will be its siblings, also inside the workspace.
+VAULT_PATH="$WORKSPACE_PATH/vault"
+
+# ─── Step 2: Create the empty vault inside the workspace (only if safe) ───
 
 if [ -d "$VAULT_PATH" ] && [ -n "$(ls -A "$VAULT_PATH" 2>/dev/null)" ]; then
-  # Folder already exists AND has files in it — do NOT overwrite someone's data.
+  # Vault folder already exists AND has files — do NOT overwrite anyone's notes.
   echo ""
   echo "NOTE: $VAULT_PATH already exists and is not empty."
-  echo "      Skipping vault creation so nothing of yours is overwritten."
-  echo "      (If you wanted a fresh vault, pick an empty folder and re-run.)"
+  echo "      Skipping vault creation so none of your notes are overwritten."
 else
-  # Fresh folder — copy the empty starter vault into it.
-  mkdir -p "$VAULT_PATH"
+  # Fresh vault — copy the empty starter vault into it.
   # The /. copies the folder's CONTENTS (including hidden .claude) into the target.
+  mkdir -p "$VAULT_PATH"
   cp -R "$SCRIPT_DIR/vault-template/." "$VAULT_PATH/"
   echo ""
   echo "Created an empty vault at: $VAULT_PATH"
@@ -50,11 +57,14 @@ fi
 
 # ─── Step 3: Save the paths so the assistant can find the vault ───
 
+# These two files let Claude Code find the vault from ANY folder you work in.
+# The vault path is absolute, so captures always go to the vault — never into
+# whatever project folder you happen to be sitting in.
 mkdir -p "$HOME/.claude"
 echo "$VAULT_PATH" > "$HOME/.claude/vault-path"
-# The workspace path is just the folder that holds the vault. Some tools look for it.
-echo "$(dirname "$VAULT_PATH")" > "$HOME/.claude/workspace-path"
-echo "Saved vault path → ~/.claude/vault-path"
+echo "$WORKSPACE_PATH" > "$HOME/.claude/workspace-path"
+echo "Workspace → ~/.claude/workspace-path ($WORKSPACE_PATH)"
+echo "Vault     → ~/.claude/vault-path ($VAULT_PATH)"
 
 # ─── Step 4: Install the session hooks (settings.json) ───
 
@@ -116,12 +126,18 @@ echo ""
 echo "═══════════════════════════════════"
 echo "  Setup Complete"
 echo "═══════════════════════════════════"
+echo "  Workspace: $WORKSPACE_PATH   (put your project folders here)"
 echo "  Vault:     $VAULT_PATH"
 echo "  Skills:    $SKILLS_DST ($linked linked)"
 echo "  Settings:  $SETTINGS_DST"
 echo "  CLAUDE.md: $CLAUDE_MD_DST"
 echo ""
+echo "How this works:"
+echo "  • $WORKSPACE_PATH is your home base. Create project folders inside it."
+echo "  • The vault is just one of those folders — but every capture saves there,"
+echo "    no matter which project folder you're working in."
+echo ""
 echo "Next steps:"
-echo "  1. Open Obsidian → 'Open folder as vault' → choose: $VAULT_PATH"
-echo "  2. Open a terminal in that folder and run 'claude' to start a session."
+echo "  1. In Obsidian → 'Open folder as vault' → choose: $VAULT_PATH"
+echo "  2. Run 'claude' from $WORKSPACE_PATH (or from any project folder inside it)."
 echo "  3. Type /skills in Claude Code to confirm the skills loaded."

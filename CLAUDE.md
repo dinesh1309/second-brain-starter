@@ -18,6 +18,21 @@ and [[wikilinks]], read and edited directly.
 
 Vault path: read from `~/.claude/vault-path` (set by setup.sh).
 
+### Working across folders
+The vault lives inside a parent workspace folder, alongside the user's project folders:
+
+```
+<workspace>/        ← read from ~/.claude/workspace-path
+├── vault/          ← the second brain (read from ~/.claude/vault-path)
+├── project-a/      ← the user may be working in here
+└── project-b/
+```
+
+The user often runs a session from inside a *project* folder, not the vault. That's fine:
+always write notes and captures to the **absolute** vault path (`$VAULT_PATH/...`), never to
+a path relative to the current folder. A capture started while working on `project-a` still
+lands in the vault.
+
 ### Skills
 /obsidian-markdown, /obsidian-cli, /obsidian-bases, /json-canvas, /defuddle, /compile, /discover
 
