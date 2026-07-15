@@ -4,8 +4,35 @@ A ready-to-run personal knowledge vault for **Obsidian** + **Claude Code**. Run 
 you have an empty, well-organized "second brain" with an AI assistant that already knows how to
 capture, file, and connect your notes.
 
-**This ships an *empty* vault.** The setup script *builds* a fresh, blank vault on your own
-computer. It contains nobody else's notes. Your notes always stay on your machine.
+---
+
+## Why this exists
+
+I kept an Obsidian vault for three and a half years. Meeting notes, running notes, canvases,
+diagrams. Thousands of notes, and a graph that looked beautiful.
+
+It was write-only. I put things in every day and almost never got anything back out. When I
+needed something I half-remembered, I couldn't find it — so I'd start from scratch instead.
+Again.
+
+The problem was never capture. I had three and a half years of capture. The problem was that
+none of it compounded.
+
+So when Claude Code arrived, I didn't build a better way to take notes. I built the way back
+out:
+
+- **Hooks, not discipline.** Notes file themselves as you work. Anything that needs willpower
+  every day doesn't happen.
+- **`/compile`** turns raw captures into organized knowledge, so the inbox isn't where thinking
+  goes to die.
+- **`/discover`** collides notes saved months apart — the connection is the whole point, and
+  I'd never find it by hand.
+
+Now every project starts from what I already know instead of from zero.
+
+**Why it ships empty.** My wife and a friend had the same problem: starting over every time.
+I built this for them, so it contains none of my notes. You need your own brain, not mine.
+The setup script builds a fresh, blank vault on your computer, and your notes never leave it.
 
 ---
 
@@ -90,9 +117,10 @@ That's it. You now have a working second brain.
 - Clear rules so the assistant knows **where each note goes** and **what's worth remembering**.
 - Two automatic helpers: it reads your priorities when a session starts, and reminds you to
   capture what matters when a session ends.
-- Seven second-brain skills: `obsidian-markdown`, `obsidian-cli`, `obsidian-bases`,
-  `json-canvas`, `defuddle` (save web pages as clean notes), `compile` (turn raw notes into
-  organized knowledge), `discover` (find surprising connections between notes).
+- Seven second-brain skills. The two that matter most: `compile` (turn raw notes into organized
+  knowledge) and `discover` (find surprising connections between notes saved months apart).
+  Then the plumbing: `defuddle` (save web pages as clean notes), `obsidian-markdown`,
+  `obsidian-cli`, `obsidian-bases`, `json-canvas`.
 
 ## How the vault is organized
 
